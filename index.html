@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ujian Rekayasa Perangkat Lunak — Mode Fullscreen Ketat</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- =========================================================
+       VIEW 1: LANDING / IDENTITAS & TATA TERTIB
+       ========================================================= -->
+  <main id="view-landing" class="view active">
+    <div class="landing-shell">
+      <header class="brand-header">
+        <div class="brand-badge">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <span class="eyebrow">SISTEM UJIAN BERBASIS KOMPUTER (CBT)</span>
+          <h1>Ujian Rekayasa Perangkat Lunak</h1>
+        </div>
+        <div class="course-pill">Kode: IF-304</div>
+      </header>
+
+      <div class="landing-grid">
+        <!-- Kolom Kiri: Informasi & Aturan Ketat -->
+        <section class="card rules-card">
+          <div class="card-header-row">
+            <h2>Tata Tertib &amp; Proteksi Keamanan</h2>
+            <span class="badge badge-danger">Pengawasan Ketat</span>
+          </div>
+          <p class="muted-text">
+            Ujian ini menerapkan sistem pengawasan otomatis berbasis layar penuh. Setiap aktivitas mencurigakan akan dicatat dengan stempel waktu presisi.
+          </p>
+
+          <div class="meta-strip">
+            <div class="meta-item">
+              <span class="meta-label">Jumlah Soal</span>
+              <strong id="info-total-questions">15 Pilihan Ganda</strong>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Durasi</span>
+              <strong id="info-duration">30 Menit</strong>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Batas Pelanggaran</span>
+              <strong class="text-danger">Maks. 3 Kali</strong>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Acak Soal</span>
+              <strong>Aktif (Soal &amp; Opsi)</strong>
+            </div>
+          </div>
+
+          <ul class="rules-list">
+            <li>
+              <span class="rule-icon">1</span>
+              <div>
+                <strong>Wajib Mode Fullscreen</strong>
+                <p>Perangkat wajib masuk ke layar penuh saat ujian dimulai. Keluar dari fullscreen (ESC / F11) langsung dihitung sebagai pelanggaran.</p>
+              </div>
+            </li>
+            <li>
+              <span class="rule-icon">2</span>
+              <div>
+                <strong>Dilarang Berpindah Tab, Aplikasi, atau Desktop</strong>
+                <p>Membuka tab baru, minimize browser, Alt+Tab, atau pindah desktop virtual akan langsung terdeteksi oleh sistem.</p>
+              </div>
+            </li>
+            <li>
+              <span class="rule-icon">3</span>
+              <div>
+                <strong>Klik Kanan, Tombol F1–F12 &amp; Copy-Paste Diblokir</strong>
+                <p>Menu konteks, seluruh tombol fungsi (F1–F12), PrintScreen, DevTools, serta aksi Copy/Paste/Cut dilarang keras.</p>
+              </div>
+            </li>
+            <li>
+              <span class="rule-icon rule-icon-danger">!</span>
+              <div>
+                <strong>Aturan 3 Kali Kesempatan (Auto-Submit)</strong>
+                <p>Pelanggaran ke-1 dan ke-2 menampilkan peringatan keras. Pada <strong>pelanggaran ke-3</strong>, ujian akan <strong>otomatis diakhiri dan dikunci</strong>.</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Kolom Kanan: Form Identitas Peserta -->
+        <section class="card form-card">
+          <h2>Identitas Peserta Ujian</h2>
+          <p class="muted-text">Lengkapi data diri Anda dengan benar sebelum memasuki mode fullscreen.</p>
+
+          <form id="start-exam-form" novalidate>
+            <div class="form-group">
+              <label for="input-name">Nama Lengkap <span class="req">*</span></label>
+              <input
+                type="text"
+                id="input-name"
+                name="name"
+                placeholder="Contoh: Ibrahim Hadad"
+                autocomplete="name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="input-nim">NIM / NIS <span class="req">*</span></label>
+              <input
+                type="text"
+                id="input-nim"
+                name="nim"
+                placeholder="Contoh: 12511111"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="input-class">Kelas / Program Studi <span class="req">*</span></label>
+              <input
+                type="text"
+                id="input-class"
+                name="className"
+                placeholder="Contoh: PPLG XI-3"
+                required
+              />
+            </div>
+
+            <label class="consent-box" for="input-consent">
+              <input type="checkbox" id="input-consent" required />
+              <span>
+                Saya memahami seluruh aturan ujian dan bersedia mengikuti ujian dalam <strong>mode fullscreen ketat</strong> dengan batas maksimal 3 kali pelanggaran.
+              </span>
+            </label>
+
+            <div id="form-error" class="inline-alert hidden" role="alert"></div>
+
+            <button type="submit" id="btn-start-exam" class="btn btn-primary btn-lg btn-block">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 3 21 3 21 9"/>
+                <polyline points="9 21 3 21 3 15"/>
+                <line x1="21" y1="3" x2="14" y2="10"/>
+                <line x1="3" y1="21" x2="10" y2="14"/>
+              </svg>
+              <span>Masuk Fullscreen &amp; Mulai Ujian</span>
+            </button>
+          </form>
+
+          <div class="proctor-hint">
+            <span>Untuk pengawas / pengujian ulang:</span>
+            <button type="button" id="btn-open-proctor-landing" class="link-btn">Buka Reset Pengawas</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       VIEW 2: HALAMAN UJIAN AKTIF (STRICT FULLSCREEN)
+       ========================================================= -->
+  <section id="view-exam" class="view exam-secure-surface">
+    <!-- Topbar Ujian -->
+    <header class="exam-topbar">
+      <div class="topbar-left">
+        <div class="topbar-brand">
+          <span class="dot-live" title="Pengawasan aktif"></span>
+          <div>
+            <div class="topbar-title">Ujian Rekayasa Perangkat Lunak</div>
+            <div class="topbar-sub" id="exam-participant-info">Peserta • NIM</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <div id="security-pill" class="security-pill status-safe" aria-live="polite">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <span id="security-pill-text">Mode Aman • Pelanggaran: 0 / 3</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div id="timer-box" class="timer-box" title="Sisa waktu pengerjaan">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span id="timer-display">30:00</span>
+        </div>
+        <button type="button" id="btn-finish-exam" class="btn btn-danger-outline btn-sm">
+          Akhiri Ujian
+        </button>
+      </div>
+    </header>
+
+    <!-- Konten Utama Ujian -->
+    <div class="exam-layout">
+      <!-- Area Soal -->
+      <article class="card question-card">
+        <div class="question-meta-row">
+          <div class="question-number-group">
+            <span class="question-badge" id="question-number-badge">Soal 1 dari 15</span>
+            <span class="topic-badge" id="question-topic-badge">SDLC</span>
+          </div>
+          <span id="question-flag-indicator" class="flag-chip hidden">Ditandai Ragu-Ragu</span>
+        </div>
+
+        <div id="question-text" class="question-text">
+          Memuat soal ujian...
+        </div>
+
+        <div id="options-container" class="options-list" role="radiogroup" aria-label="Pilihan jawaban">
+          <!-- Diisi oleh app.js -->
+        </div>
+
+        <footer class="question-actions">
+          <button type="button" id="btn-prev" class="btn btn-secondary">
+            &larr; Sebelumnya
+          </button>
+
+          <button type="button" id="btn-toggle-doubt" class="btn btn-warning-outline">
+            Tandai Ragu-Ragu
+          </button>
+
+          <button type="button" id="btn-next" class="btn btn-primary">
+            Selanjutnya &rarr;
+          </button>
+        </footer>
+      </article>
+
+      <!-- Sidebar Navigasi Soal & Status Keamanan -->
+      <aside class="exam-sidebar">
+        <div class="card sidebar-card">
+          <div class="sidebar-header">
+            <h3>Navigasi Soal</h3>
+            <span id="progress-text" class="progress-count">0 / 15 terjawab</span>
+          </div>
+
+          <div class="progress-bar-track">
+            <div id="progress-bar-fill" class="progress-bar-fill" style="width: 0%"></div>
+          </div>
+
+          <div id="question-nav-grid" class="nav-grid" aria-label="Daftar nomor soal">
+            <!-- Diisi oleh app.js -->
+          </div>
+
+          <div class="nav-legend">
+            <span><i class="legend-dot answered"></i> Terjawab</span>
+            <span><i class="legend-dot doubt"></i> Ragu-ragu</span>
+            <span><i class="legend-dot current"></i> Aktif</span>
+            <span><i class="legend-dot empty"></i> Kosong</span>
+          </div>
+        </div>
+
+        <div class="card sidebar-card security-card">
+          <div class="sidebar-header">
+            <h3>Status Integritas</h3>
+            <span id="fullscreen-badge" class="fs-pill fs-on">Fullscreen Aktif</span>
+          </div>
+
+          <div class="strike-meter" id="strike-meter" aria-label="Indikator pelanggaran">
+            <div class="strike-slot" data-slot="1">
+              <span class="strike-num">1</span>
+              <span class="strike-lbl">Peringatan 1</span>
+            </div>
+            <div class="strike-slot" data-slot="2">
+              <span class="strike-num">2</span>
+              <span class="strike-lbl">Peringatan 2</span>
+            </div>
+            <div class="strike-slot" data-slot="3">
+              <span class="strike-num">3</span>
+              <span class="strike-lbl">Auto-Akhir</span>
+            </div>
+          </div>
+
+          <p class="security-note">
+            Klik kanan, F1–F12, Copy-Paste, keluar fullscreen, dan pindah tab/desktop diblokir otomatis.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 3: LAPORAN HASIL & AUDIT PELANGGARAN
+       ========================================================= -->
+  <main id="view-result" class="view">
+    <div class="result-shell">
+      <section id="result-banner" class="result-banner status-completed">
+        <div class="result-banner-icon" id="result-banner-icon">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+        </div>
+        <div class="result-banner-body">
+          <span class="result-status-tag" id="result-status-tag">UJIAN SELESAI</span>
+          <h1 id="result-headline">Ujian Berhasil Diselesaikan</h1>
+          <p id="result-subtext">Jawaban Anda telah tersimpan secara otomatis oleh sistem.</p>
+        </div>
+      </section>
+
+      <!-- Ringkasan Identitas & Skor -->
+      <section class="result-stats-grid">
+        <div class="card stat-card stat-score">
+          <span class="stat-label">Nilai Akhir</span>
+          <strong class="stat-value" id="res-score">0</strong>
+          <span class="stat-sub" id="res-grade-badge">Skala 0 – 100</span>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">Jawaban Benar</span>
+          <strong class="stat-value text-success" id="res-correct">0 / 15</strong>
+          <span class="stat-sub" id="res-wrong-empty">Salah: 0 • Kosong: 0</span>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">Durasi Pengerjaan</span>
+          <strong class="stat-value" id="res-duration">00:00</strong>
+          <span class="stat-sub" id="res-submitted-at">-</span>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">Total Pelanggaran</span>
+          <strong class="stat-value" id="res-violations-count">0 / 3</strong>
+          <span class="stat-sub" id="res-integrity-label">Integritas Terjaga</span>
+        </div>
+      </section>
+
+      <!-- Detail Peserta -->
+      <section class="card participant-summary-card">
+        <h2>Data Peserta</h2>
+        <div class="participant-kv-grid">
+          <div>
+            <span class="kv-label">Nama Lengkap</span>
+            <strong id="res-name">-</strong>
+          </div>
+          <div>
+            <span class="kv-label">NIM / NIS</span>
+            <strong id="res-nim">-</strong>
+          </div>
+          <div>
+            <span class="kv-label">Kelas / Program Studi</span>
+            <strong id="res-class">-</strong>
+          </div>
+          <div>
+            <span class="kv-label">Status Penyelesaian</span>
+            <strong id="res-reason">-</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Log Detail Pelanggaran -->
+      <section class="card log-card">
+        <div class="card-header-row">
+          <h2>Log Detail Pelanggaran Keamanan</h2>
+          <span id="log-count-pill" class="badge badge-neutral">0 Kejadian</span>
+        </div>
+
+        <div id="violation-log-empty" class="empty-log-box">
+          Tidak ada pelanggaran yang tercatat selama sesi ujian berlangsung.
+        </div>
+
+        <div id="violation-table-wrap" class="table-wrap hidden">
+          <table class="audit-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Waktu</th>
+                <th>Kategori Pelanggaran</th>
+                <th>Keterangan Sistem</th>
+                <th>Tindakan</th>
+              </tr>
+            </thead>
+            <tbody id="violation-log-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Review & Pembahasan Jawaban -->
+      <section class="card review-card">
+        <div class="card-header-row">
+          <div>
+            <h2>Ringkasan &amp; Pembahasan Jawaban</h2>
+            <p class="muted-text small-text">Periksa kembali jawaban Anda beserta pembahasan tiap soal RPL.</p>
+          </div>
+          <button type="button" id="btn-toggle-review" class="btn btn-secondary btn-sm">
+            Tampilkan Pembahasan
+          </button>
+        </div>
+        <div id="review-list" class="review-list hidden"></div>
+      </section>
+
+      <!-- Aksi Hasil & Reset Pengawas -->
+      <div class="result-actions-bar no-print">
+        <div class="result-actions-left">
+          <button type="button" id="btn-print-report" class="btn btn-secondary">
+            Cetak / Simpan PDF
+          </button>
+          <button type="button" id="btn-download-json" class="btn btn-secondary">
+            Unduh Log Laporan (JSON)
+          </button>
+        </div>
+        <button type="button" id="btn-open-proctor-result" class="btn btn-primary">
+          Reset Ujian (Kode Pengawas)
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       OVERLAY 1: MODAL PERINGATAN PELANGGARAN (STRICT)
+       ========================================================= -->
+  <div id="modal-violation" class="modal-overlay modal-strict hidden" role="alertdialog" aria-modal="true" aria-labelledby="violation-modal-title">
+    <div class="modal-card modal-violation-card">
+      <div class="violation-icon-ring">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </div>
+
+      <span id="violation-strike-badge" class="strike-pill">PERINGATAN 1 DARI 3</span>
+      <h2 id="violation-modal-title">Pelanggaran Keamanan Terdeteksi!</h2>
+      <p id="violation-modal-category" class="violation-category-label">-</p>
+      <p id="violation-modal-detail" class="violation-detail-text">-</p>
+
+      <div class="violation-warning-box">
+        <strong id="violation-remaining-text">Sisa kesempatan: 2 pelanggaran lagi.</strong>
+        <span>Jika Anda mencapai 3 pelanggaran, ujian akan dihentikan dan dikumpulkan secara otomatis tanpa pengecualian.</span>
+      </div>
+
+      <div id="violation-resume-error" class="inline-alert hidden" role="alert"></div>
+
+      <button type="button" id="btn-resume-fullscreen" class="btn btn-danger btn-lg btn-block">
+        Kembali ke Mode Fullscreen &amp; Lanjutkan Ujian
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       OVERLAY 2: KONFIRMASI SELESAI UJIAN
+       ========================================================= -->
+  <div id="modal-confirm-finish" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-finish-title">
+    <div class="modal-card">
+      <h2 id="confirm-finish-title">Akhiri &amp; Kumpulkan Ujian?</h2>
+      <p class="muted-text" id="confirm-finish-summary">
+        Pastikan semua soal telah diperiksa sebelum mengumpulkan jawaban.
+      </p>
+
+      <div class="confirm-stats-row">
+        <div class="confirm-stat">
+          <span>Terjawab</span>
+          <strong id="confirm-answered">0</strong>
+        </div>
+        <div class="confirm-stat">
+          <span>Ragu-Ragu</span>
+          <strong id="confirm-doubt" class="text-warning">0</strong>
+        </div>
+        <div class="confirm-stat">
+          <span>Belum Dijawab</span>
+          <strong id="confirm-unanswered" class="text-danger">0</strong>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="btn-cancel-finish" class="btn btn-secondary">
+          Kembali Mengerjakan
+        </button>
+        <button type="button" id="btn-confirm-finish" class="btn btn-primary">
+          Ya, Kumpulkan Sekarang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       OVERLAY 3: MODAL RESET PENGAWAS (TESTING / UNLOCK)
+       ========================================================= -->
+  <div id="modal-proctor" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="proctor-modal-title">
+    <div class="modal-card">
+      <h2 id="proctor-modal-title">Reset Sesi Ujian (Mode Pengawas)</h2>
+      <p class="muted-text">
+        Masukkan kode pengawas untuk menghapus kunci sesi ujian dan mengizinkan pengujian ulang di browser ini.
+      </p>
+      <div class="proctor-code-note">
+        Kode default untuk testing: <code id="proctor-code-hint">RPL2026</code>
+      </div>
+
+      <form id="proctor-reset-form">
+        <div class="form-group">
+          <label for="input-proctor-code">Kode Pengawas</label>
+          <input
+            type="password"
+            id="input-proctor-code"
+            placeholder="Masukkan kode pengawas..."
+            autocomplete="off"
+            required
+          />
+        </div>
+        <div id="proctor-error" class="inline-alert hidden" role="alert"></div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-cancel-proctor" class="btn btn-secondary">Batal</button>
+          <button type="submit" class="btn btn-danger">Reset &amp; Mulai Baru</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="anti-cheat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
